@@ -1,0 +1,17 @@
+MindCraft is a Duolingo-style training app for the seven core persuasion techniques: Pattern Interrupts, Embedded Commands, Assumptive Language, Flattery + Identity, Social Proof, Scarcity & Urgency, and Objection Reframes.
+
+Most persuasion training memorizes lines and pattern-matches outcomes. The mechanism is the durable skill. Once you can see WHY a frame moves, you can compose new frames on the fly. MindCraft is the deliberate practice instrument for that mechanism literacy.
+
+The instrument:
+• 7 skills, each unlocked by mastering the prior
+• 8 questions per skill — 56 questions total
+• Three question types: multiple choice (identify the technique), fill-in-blank (complete the persuasion line), word arrangement (build the sentence from fragments)
+• Heart system (5 per lesson), combo system (consecutive correct answers stack), XP and gems
+• Each correct answer cites the underlying mechanism with literature source — Cialdini, Kahneman, Langer 1978, Heath, Voss
+• Daily streak tracker
+
+Read the persuasion literature with the right epistemic discount, then practice it deliberately. The skills compound — Pattern Interrupts feed into Embedded Commands, which feed into Assumptive Language, which feeds into the closing techniques.
+
+Privacy: no analytics, no advertising, no third-party SDKs. The app runs entirely on your device. No account, no cloud sync, no data leaves the phone.
+
+This is not a content-marketing app. It is not a chatbot. It is the practice instrument for the operators who want the mechanism, not just the recipe.
