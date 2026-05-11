@@ -2,7 +2,14 @@
 
 > A Duolingo-style training app for the seven core persuasion techniques. 7 skills × 8 questions × 3 question types = 56 mechanism-tagged reps. Read the persuasion literature with the right epistemic discount, then practice it deliberately.
 
-**Status:** iOS 17.0+ · SwiftUI · sim-validated · App Store submission pending Marion's ASC click.
+**Status:** iOS 17.0+ · SwiftUI · sim-validated · App Store submission in flight.
+
+<p align="center">
+  <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home — fresh start">
+  <img src="fastlane/screenshots/en-US/2-home-progress.png" width="22%" alt="Home — mid-progression">
+  <img src="fastlane/screenshots/en-US/3-lesson-multi.png" width="22%" alt="Multiple-choice question">
+  <img src="fastlane/screenshots/en-US/5-profile-tab.png" width="22%" alt="Profile stats">
+</p>
 
 ---
 
