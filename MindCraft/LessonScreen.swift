@@ -99,6 +99,11 @@ struct LessonScreen: View {
                                     handleAnswer(isCorrect: isCorrect)
                                 }
                             )
+                            // Force a fresh view identity per question. Without
+                            // this, two consecutive same-type questions reuse the
+                            // same view and leak @State (e.g. a stale selected
+                            // option highlight or a pre-filled word-bank tray).
+                            .id(idx)
                         }
                         .padding(.horizontal, 14)
                         .padding(.top, 18)
