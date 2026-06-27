@@ -230,7 +230,11 @@ struct QWordBank: View {
                 onAnswer(arranged == answer)
             }
             .buttonStyle(MCPrimaryButtonStyle())
-            .disabled(answered || arranged.count != bank.count)
+            // Gate on the authored answer length, not the bank length: several
+            // questions include distractor words in the bank that are NOT part
+            // of the answer. Gating on bank.count made those questions impossible
+            // to ever submit correctly (forced placing the distractor).
+            .disabled(answered || arranged.count != answer.count)
         }
         .onAppear {
             if remaining.isEmpty && arranged.isEmpty {
