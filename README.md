@@ -1,95 +1,41 @@
-# MindCraft · iOS
+# MindCraft for iPhone
 
-> A Duolingo-style training app for the seven core persuasion techniques. 7 skills × 8 questions × 3 question types = 56 mechanism-tagged reps. Read the persuasion literature with the right epistemic discount, then practice it deliberately.
-
-**Status:** iOS 17.0+ · SwiftUI · sim-validated. Not on the App Store.
+An iPhone app for practising seven persuasion techniques in short lessons, in the style of Duolingo.
 
 <p align="center">
-  <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home — fresh start">
-  <img src="fastlane/screenshots/en-US/2-home-progress.png" width="22%" alt="Home — mid-progression">
-  <img src="fastlane/screenshots/en-US/3-lesson-multi.png" width="22%" alt="Multiple-choice question">
-  <img src="fastlane/screenshots/en-US/5-profile-tab.png" width="22%" alt="Profile stats">
+  <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home screen on first launch">
+  <img src="fastlane/screenshots/en-US/2-home-progress.png" width="22%" alt="Home screen partway through">
+  <img src="fastlane/screenshots/en-US/3-lesson-multi.png" width="22%" alt="A multiple-choice question">
+  <img src="fastlane/screenshots/en-US/5-profile-tab.png" width="22%" alt="Profile screen">
 </p>
 
----
+It isn't on the App Store.
 
-## What this is
+## The lessons
 
-Most persuasion training memorizes lines and pattern-matches outcomes. The mechanism is the durable skill. Once you can see WHY a frame moves — what cognitive process it triggers, what literature documents it, what the failure mode is — you can compose new frames on the fly instead of reciting memorized ones.
+The seven skills are pattern interrupts, embedded commands, assumptive language, flattery and identity, social proof, scarcity and urgency, and objection reframes. Each has eight questions, and finishing a skill unlocks the next one.
 
-MindCraft is the deliberate practice instrument for that mechanism literacy. Seven skills (Pattern Interrupts → Embedded Commands → Assumptive Language → Flattery + Identity → Social Proof → Scarcity & Urgency → Objection Reframes), each unlocked by mastering the prior. Eight questions per skill, three question types (multiple choice, fill-in-blank, word arrangement). Each correct answer cites the underlying mechanism with the literature source — Cialdini, Kahneman, Langer 1978, Heath, Voss.
+Of the 56 questions, 35 are multiple choice, 14 ask you to fill in a blank and 7 ask you to put words in order. Every answer comes with an explanation. Most explanations are my own summary and don't name a source.
 
-## Game mechanics
+Embedded commands are included because sales trainers teach them. The lesson says nobody has tested them directly.
 
-- **Heart system** — 5 hearts per lesson; wrong answer costs a heart; out of hearts = end lesson
-- **Combo system** — consecutive correct answers stack; combo 2+ shows the combo counter, combo 3+ shows celebration haptics
-- **XP** — 12 per correct answer + 5 per max combo achieved + 15 perfect-lesson bonus
-- **Gems** — +5 per perfect lesson (8/8 correct)
-- **Streak** — daily login tracker
-- **Skill progression** — each completed lesson advances skill progress by 0.2; at 1.0 the skill is mastered and the next unlocks
+## Scoring
 
-## What it is not
+| Event | What happens |
+|---|---|
+| Right answer | 12 XP |
+| Wrong answer | You lose one of five hearts |
+| No hearts left | The lesson ends |
+| Longest run of right answers | 5 XP for each one in the run |
+| All eight right | 15 more XP and 5 gems |
 
-- Not a content-marketing app, not a chatbot, not a meditation app
-- No analytics, no advertising, no third-party SDKs — runs entirely on-device.
-- No account, no cloud sync, no in-app purchase
+Hearts refill for the next lesson. Progress is saved on the phone. There are no accounts, ads or tracking.
 
-## Source repo structure
-
-```
-mindcraft-ios/
-├── project.yml                      # XcodeGen project config
-├── MindCraft.xcodeproj              # Generated, not hand-edited
-├── MindCraft/
-│   ├── MindCraftApp.swift           # @main + launch-arg phase nav
-│   ├── Models.swift                 # GameState, Skill, Question, Color(hex:)
-│   ├── QuestionsData.swift          # 56 questions across 7 skills, generated from source JSX
-│   ├── Theme.swift                  # MCTheme, MCCard, MCPrimaryButtonStyle, MCStatPill
-│   ├── HomeTab.swift                # StreakBanner, ProgressCard, SkillTreeView, SkillNode
-│   ├── LessonScreen.swift           # Question runner with heart + combo + progress
-│   ├── QuestionView.swift           # QMulti + QFill + QWordBank with ChipsLayout
-│   ├── LessonComplete.swift         # Stats screen post-lesson
-│   ├── ReferenceTab.swift           # Technique library
-│   ├── ProfileTab.swift             # User stats + lessons completed card
-│   ├── Info.plist
-│   └── Assets.xcassets/
-│       ├── AppIcon.appiconset/      # 1024×1024 amber-gradient lightning mark
-│       └── AccentColor.colorset/
-├── ExportOptions.plist
-├── fastlane/
-│   ├── Appfile
-│   ├── Fastfile                     # beta + meta + preflight lanes
-│   ├── metadata/en-US/              # name, subtitle, description, keywords, URLs
-│   └── screenshots/en-US/           # 5 ASC-ready captures
-├── scripts/
-│   └── preflight_check.sh
-└── README.md
-```
-
-## Build
+## Build it
 
 ```bash
 xcodegen generate
 open MindCraft.xcodeproj
-# OR sim build:
-xcodebuild -project MindCraft.xcodeproj -scheme MindCraft \
-  -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
-  -configuration Debug build CODE_SIGNING_ALLOWED=NO
 ```
 
-## Ship
-
-```bash
-./scripts/preflight_check.sh
-bundle exec fastlane beta    # TestFlight upload
-bundle exec fastlane meta    # metadata + screenshots
-# Then click Submit for Review in ASC web UI (Apple API wall)
-```
-
-## Companion repos
-
-- Ported from an earlier React version (private).
-
-## License
-
-MIT.
+The questions are in `MindCraft/QuestionsData.swift` and the scoring is in `MindCraft/Models.swift`.
