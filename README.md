@@ -2,7 +2,7 @@
 
 > A Duolingo-style training app for the seven core persuasion techniques. 7 skills × 8 questions × 3 question types = 56 mechanism-tagged reps. Read the persuasion literature with the right epistemic discount, then practice it deliberately.
 
-**Status:** iOS 17.0+ · SwiftUI · sim-validated · App Store submission in flight.
+**Status:** iOS 17.0+ · SwiftUI · sim-validated. Not on the App Store.
 
 <p align="center">
   <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home — fresh start">
@@ -31,7 +31,7 @@ MindCraft is the deliberate practice instrument for that mechanism literacy. Sev
 ## What it is not
 
 - Not a content-marketing app, not a chatbot, not a meditation app
-- No analytics, no advertising, no third-party SDKs — runs entirely on-device. See [privacy policy](https://moranetz.github.io/mindcraft-docs/privacy.html).
+- No analytics, no advertising, no third-party SDKs — runs entirely on-device.
 - No account, no cloud sync, no in-app purchase
 
 ## Source repo structure
@@ -88,8 +88,7 @@ bundle exec fastlane meta    # metadata + screenshots
 
 ## Companion repos
 
-- [moranetz/mindcraft-docs](https://github.com/Moranetz/mindcraft-docs) — public support + privacy pages
-- [moranetz/viral](https://github.com/Moranetz/viral) — source React/JSX version this iOS app was ported from
+- Ported from an earlier React version (private).
 
 ## License
 

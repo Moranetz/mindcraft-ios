@@ -17,8 +17,8 @@ enum MCTheme {
     static let accent = Color(hex: "7C5CFC")
     static let accentDark = Color(hex: "6344E0")
     static let text = Color(hex: "E8E8F0")
-    static let textSec = Color(hex: "8888A0")
-    static let textMuted = Color(hex: "555568")
+    static let textSec = Color(hex: "CCCCD6")
+    static let textMuted = Color(hex: "B1B1C1")
     static let xp = Color(hex: "F0B429")
 
     static let cardRadius: CGFloat = 18

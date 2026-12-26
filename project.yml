@@ -39,3 +39,23 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: NO
+  MindCraftTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - MindCraftTests
+    dependencies:
+      - target: MindCraft
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.melmarion.mindcraft.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  MindCraft:
+    build:
+      targets:
+        MindCraft: all
+    test:
+      targets:
+        - MindCraftTests

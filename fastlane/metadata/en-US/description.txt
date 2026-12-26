@@ -10,7 +10,7 @@ The instrument:
 • Each correct answer cites the underlying mechanism with literature source — Cialdini, Kahneman, Langer 1978, Heath, Voss
 • Daily streak tracker
 
-Read the persuasion literature with the right epistemic discount, then practice it deliberately. The skills compound — Pattern Interrupts feed into Embedded Commands, which feed into Assumptive Language, which feeds into the closing techniques.
+Read the persuasion literature with the right epistemic discount, then practice it deliberately. One lesson covers a claim that doesn't hold up: Embedded Commands have never been directly tested, and the lesson says so.
 
 Privacy: no analytics, no advertising, no third-party SDKs. The app runs entirely on your device. No account, no cloud sync, no data leaves the phone.
 

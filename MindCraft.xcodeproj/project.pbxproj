@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0D8FBAC9496E859E8F68A1DF /* ReferenceTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF445FC909AAAF307B9DE97C /* ReferenceTab.swift */; };
+		20326CDDF67B14277D618DC9 /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA80A3A17B05757A295837AB /* ScoringTests.swift */; };
 		230B5E2E9E19659653449470 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C4412E11B6333481A7D21C1A /* Assets.xcassets */; };
 		278B3F76B3DF8E0CD2A12073 /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574F1EF9B2B89FCE70B70684 /* HomeTab.swift */; };
 		3B6064F31D8FDDE51AE33852 /* ProfileTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE8E8C537EE6D4E4633F926 /* ProfileTab.swift */; };
@@ -20,7 +21,18 @@
 		C3C2345869941C65DD14D052 /* MindCraftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F93AD54BF2CCB58734D8199 /* MindCraftApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		7D7FA2D12130281A9C77CA16 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5F26B250072DF6A9DF89D071 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0C15B1D662DAD9CABA3475EF;
+			remoteInfo = MindCraft;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0A128397F197D586980F8A2C /* MindCraftTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MindCraftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2DD9889B72452391FEB731FC /* QuestionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionView.swift; sourceTree = "<group>"; };
 		3EE8E8C537EE6D4E4633F926 /* ProfileTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTab.swift; sourceTree = "<group>"; };
 		574F1EF9B2B89FCE70B70684 /* HomeTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTab.swift; sourceTree = "<group>"; };
@@ -30,6 +42,7 @@
 		8F434167C03D3A47D664AB9B /* LessonScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonScreen.swift; sourceTree = "<group>"; };
 		963B5F30396C61096C526B71 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		A3292D620F366B23A48BB772 /* QuestionsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionsData.swift; sourceTree = "<group>"; };
+		AA80A3A17B05757A295837AB /* ScoringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringTests.swift; sourceTree = "<group>"; };
 		AED305CEADB28A17BA3E9C7F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C4412E11B6333481A7D21C1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DC1D4DC49E11DD57C0258240 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -56,10 +69,19 @@
 			path = MindCraft;
 			sourceTree = "<group>";
 		};
+		6A4007507DCA7A3C1E07FA42 /* MindCraftTests */ = {
+			isa = PBXGroup;
+			children = (
+				AA80A3A17B05757A295837AB /* ScoringTests.swift */,
+			);
+			path = MindCraftTests;
+			sourceTree = "<group>";
+		};
 		B800CC894DBBC3F81C3E7C51 = {
 			isa = PBXGroup;
 			children = (
 				01957751269C1D02EE30F697 /* MindCraft */,
+				6A4007507DCA7A3C1E07FA42 /* MindCraftTests */,
 				C60860B29E339F69A3539523 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -68,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				834B9B3BEB90AB1F62D6B5CB /* MindCraft.app */,
+				0A128397F197D586980F8A2C /* MindCraftTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -93,6 +116,24 @@
 			productReference = 834B9B3BEB90AB1F62D6B5CB /* MindCraft.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E3D87BDE89EFD206E68C87FB /* MindCraftTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 213846AC583C77FBB055AD62 /* Build configuration list for PBXNativeTarget "MindCraftTests" */;
+			buildPhases = (
+				2D217C8D6CB682483C56CAE2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				67DCE332DAE58640E48050DD /* PBXTargetDependency */,
+			);
+			name = MindCraftTests;
+			packageProductDependencies = (
+			);
+			productName = MindCraftTests;
+			productReference = 0A128397F197D586980F8A2C /* MindCraftTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -103,6 +144,10 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					0C15B1D662DAD9CABA3475EF = {
+						DevelopmentTeam = Q242KWQD56;
+						ProvisioningStyle = Automatic;
+					};
+					E3D87BDE89EFD206E68C87FB = {
 						DevelopmentTeam = Q242KWQD56;
 						ProvisioningStyle = Automatic;
 					};
@@ -123,6 +168,7 @@
 			projectRoot = "";
 			targets = (
 				0C15B1D662DAD9CABA3475EF /* MindCraft */,
+				E3D87BDE89EFD206E68C87FB /* MindCraftTests */,
 			);
 		};
 /* End PBXProject section */
@@ -139,6 +185,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		2D217C8D6CB682483C56CAE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20326CDDF67B14277D618DC9 /* ScoringTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F8BA555EBB7B26841E1F9C76 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -157,6 +211,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		67DCE332DAE58640E48050DD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0C15B1D662DAD9CABA3475EF /* MindCraft */;
+			targetProxy = 7D7FA2D12130281A9C77CA16 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		35996B98B2A2679ED1819780 /* Debug */ = {
@@ -226,6 +288,24 @@
 				SWIFT_VERSION = 5.10;
 			};
 			name = Debug;
+		};
+		4817159F908D76B10BD643FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.mindcraft.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindCraft.app/MindCraft";
+			};
+			name = Release;
 		};
 		5562601976D36FB078032FB7 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -306,6 +386,24 @@
 			};
 			name = Release;
 		};
+		D6D65267D6606DAD1155B253 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.mindcraft.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindCraft.app/MindCraft";
+			};
+			name = Debug;
+		};
 		FF104CA52DC8DE577E8BD692 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -327,6 +425,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		213846AC583C77FBB055AD62 /* Build configuration list for PBXNativeTarget "MindCraftTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D6D65267D6606DAD1155B253 /* Debug */,
+				4817159F908D76B10BD643FB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		8D3005BADD59C8216AF03CA4 /* Build configuration list for PBXNativeTarget "MindCraft" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
