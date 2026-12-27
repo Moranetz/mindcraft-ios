@@ -17,7 +17,7 @@ The explanations are mostly my own summaries, without sources. It has 56 questio
 
 ## The lessons
 
-The seven skills are pattern interrupts, embedded commands, assumptive language, flattery and identity, social proof, scarcity and urgency, and objection reframes. Each has eight questions, and finishing a skill unlocks the next one.
+The seven skills are pattern interrupts, embedded commands, assumptive language, flattery and identity, social proof, scarcity and urgency, and objection reframes. Each has eight questions. Finishing five lessons in a skill unlocks the next one.
 
 Of the 56 questions, 35 are multiple choice, 14 ask you to fill in a blank and 7 ask you to put words in order. Every answer comes with an explanation.
 

@@ -26,7 +26,6 @@ struct MindCraftApp: App {
             }
             g.xp = 234
             g.lessonsCompleted = 6
-            g.streak = 4
             g.gems = 45
         }
         return g
@@ -85,7 +84,6 @@ struct TopBar: View {
                 .lineLimit(1)
                 .fixedSize()
             Spacer(minLength: 8)
-            MCStatPill(icon: "flame.fill", value: "\(game.streak)", color: MCTheme.secondary)
             MCStatPill(icon: "bolt.fill", value: "\(game.xp)", color: MCTheme.primary)
             MCStatPill(icon: "heart.fill", value: "\(game.hearts)", color: MCTheme.danger)
             MCStatPill(icon: "diamond.fill", value: "\(game.gems)", color: MCTheme.accent)

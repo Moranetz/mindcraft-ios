@@ -6,8 +6,8 @@ What's inside:
 • Three question types: multiple choice (identify the technique), fill-in-blank (complete the persuasion line), word arrangement (build the sentence from fragments)
 • Heart system (5 per lesson), combo system (consecutive correct answers stack), XP and gems
 • An explanation after every answer
-• Daily streak tracker
+• A count of the skills you've finished
 
-One lesson covers a claim that doesn't hold up: Embedded Commands have never been directly tested, and the lesson says so.
+One lesson covers a claim without good evidence: I found no controlled test of Embedded Commands, and the lesson says so.
 
 Privacy: no analytics, no advertising, no third-party SDKs. The app runs entirely on your device. No account, no cloud sync, no data leaves the phone.
