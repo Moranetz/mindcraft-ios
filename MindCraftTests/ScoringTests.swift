@@ -27,4 +27,16 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(g.hearts, 5, "a completed lesson refills hearts")
         XCTAssertEqual(g.gems, gems0 + 5, "perfect lesson awards 5 gems")
     }
+
+    /// Six puzzles used to repeat the question as their explanation.
+    func testEveryQuestionExplainsItself() {
+        for q in QuestionsData.skills.flatMap(\.questions) {
+            XCTAssertFalse(q.explanation.isEmpty, q.prompt)
+            XCTAssertNotEqual(q.explanation, q.prompt)
+            if case let .wordbank(_, sentence, bank, answer, explanation) = q {
+                XCTAssertNotEqual(explanation, sentence, q.prompt)
+                XCTAssertTrue(Set(answer).isSubset(of: Set(bank)), q.prompt)
+            }
+        }
+    }
 }
