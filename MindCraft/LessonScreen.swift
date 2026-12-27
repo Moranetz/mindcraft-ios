@@ -58,6 +58,7 @@ struct LessonScreen: View {
                                 .foregroundStyle(MCTheme.textSec)
                                 .padding(8)
                         }
+                        .accessibilityLabel("Close lesson")
                         GeometryReader { geo in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(MCTheme.bgLight)
@@ -68,6 +69,8 @@ struct LessonScreen: View {
                             }
                         }
                         .frame(height: 10)
+                        .accessibilityElement()
+                        .accessibilityLabel("Question \(idx + 1) of \(totalQ)")
                         HStack(spacing: 4) {
                             Image(systemName: "heart.fill")
                                 .foregroundStyle(MCTheme.danger)
@@ -75,6 +78,8 @@ struct LessonScreen: View {
                                 .font(.system(size: 14, weight: .heavy))
                                 .foregroundStyle(MCTheme.text)
                         }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(hearts) heart\(hearts == 1 ? "" : "s") left")
                     }
                     .padding(.horizontal, 14)
                     .padding(.top, 12)
@@ -148,6 +153,9 @@ struct LessonScreen: View {
         guard !answered else { return }
         answered = true
         wasCorrect = isCorrect
+        // The result opens below the answers, where VoiceOver wouldn't notice it.
+        UIAccessibility.post(notification: .announcement,
+                             argument: "\(isCorrect ? "Correct" : "Not quite"). \(questions[idx].explanation)")
         if isCorrect {
             combo += 1
             maxCombo = max(maxCombo, combo)

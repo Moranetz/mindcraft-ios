@@ -78,6 +78,8 @@ struct QMulti: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(answered)
+                .accessibilityLabel(opt)
+                .accessibilityValue(!answered ? "" : i == correctIndex ? "Right answer" : selectedIndex == i ? "Your answer, not right" : "")
             }
         }
     }
@@ -124,6 +126,7 @@ struct QFill: View {
              + Text("  ___  ").foregroundStyle(MCTheme.primary).fontWeight(.heavy)
              + Text(after).foregroundStyle(MCTheme.text))
             .font(.system(size: 15))
+            .accessibilityLabel("\(before), blank, \(after)")
             .fixedSize(horizontal: false, vertical: true)
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -170,6 +173,8 @@ struct QFill: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(answered)
+                .accessibilityLabel(opt)
+                .accessibilityValue(!answered ? "" : i == correctIndex ? "Right answer" : selectedIndex == i ? "Your answer, not right" : "")
             }
         }
     }
@@ -261,6 +266,7 @@ struct ArrangedTray: View {
                         )
                 }
                 .buttonStyle(.plain)
+                .accessibilityHint("Takes this word back out")
             }
         }
     }
