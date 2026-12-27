@@ -1,1 +1,1 @@
-persuasion,influence,Cialdini,Kahneman,sales training,Duolingo,negotiation,behavioral science,language,communication
+influence,Cialdini,Kahneman,sales,training,negotiation,behavioral,science,language,communication
