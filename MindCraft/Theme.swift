@@ -55,6 +55,7 @@ struct MCCard<Content: View>: View {
 }
 
 struct MCPrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
     var fill: Color = MCTheme.primary
     var shadow: Color = MCTheme.primaryDark
     func makeBody(configuration: Configuration) -> some View {
@@ -73,6 +74,7 @@ struct MCPrimaryButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: 14).fill(shadow)
                     .offset(y: 5)
             )
+            .opacity(isEnabled ? 1 : 0.4)
             .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
     }
 }

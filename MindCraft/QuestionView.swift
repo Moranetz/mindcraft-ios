@@ -41,16 +41,13 @@ struct QMulti: View {
                 .foregroundStyle(MCTheme.text)
                 .fixedSize(horizontal: false, vertical: true)
             Text(sentence)
-                .font(.system(size: 15))
-                .foregroundStyle(MCTheme.text.opacity(0.9))
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(MCTheme.text)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(MCTheme.bgCard)
-                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(MCTheme.border, lineWidth: 2))
-                )
+                // A quote bar, so the line being asked about doesn't look like one of the answers.
+                .overlay(alignment: .leading) { Capsule().fill(MCTheme.primary).frame(width: 4) }
             ForEach(Array(options.enumerated()), id: \.offset) { i, opt in
                 Button {
                     if !answered {
