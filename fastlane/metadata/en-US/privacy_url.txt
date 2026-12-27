@@ -1,1 +1,1 @@
-https://moranetz.github.io/mindcraft-docs/privacy.html
+https://github.com/Moranetz/mindcraft-ios/blob/main/PRIVACY.md

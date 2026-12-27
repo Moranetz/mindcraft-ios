@@ -1,1 +1,1 @@
-https://moranetz.github.io/mindcraft-docs/
+https://github.com/Moranetz/mindcraft-ios
