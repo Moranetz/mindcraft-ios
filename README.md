@@ -1,6 +1,12 @@
 # MindCraft for iPhone
 
-An iPhone app for practising seven persuasion techniques in short lessons, in the style of Duolingo.
+The lesson that helps you notice a sales trick is the same lesson that helps you use it.
+
+This iPhone app teaches seven persuasion techniques, eight questions each, with hearts and points like a language app. In one question you spot the line that takes the sale for granted. In the next you finish one yourself. Both use the same knowledge, and the app can't know which you came for.
+
+One lesson turned against its own subject. Sales trainers teach "embedded commands", an order tucked inside a softer sentence, such as "you might want to message me now about this". I found no controlled test showing they work. So the lesson still teaches you to spot one, then says so, and its best advice is to pull out the request and answer that.
+
+The explanations are mostly my own summaries, without sources. It has 56 questions and isn't on the App Store. I don't know if anyone who finishes it is harder to sell to, or just better at selling.
 
 <p align="center">
   <img src="fastlane/screenshots/en-US/1-home-fresh.png" width="22%" alt="Home screen on first launch">
@@ -9,15 +15,11 @@ An iPhone app for practising seven persuasion techniques in short lessons, in th
   <img src="fastlane/screenshots/en-US/5-profile-tab.png" width="22%" alt="Profile screen">
 </p>
 
-It isn't on the App Store.
-
 ## The lessons
 
 The seven skills are pattern interrupts, embedded commands, assumptive language, flattery and identity, social proof, scarcity and urgency, and objection reframes. Each has eight questions, and finishing a skill unlocks the next one.
 
-Of the 56 questions, 35 are multiple choice, 14 ask you to fill in a blank and 7 ask you to put words in order. Every answer comes with an explanation. Most explanations are my own summary and don't name a source.
-
-Embedded commands are included because sales trainers teach them. The lesson says nobody has tested them directly.
+Of the 56 questions, 35 are multiple choice, 14 ask you to fill in a blank and 7 ask you to put words in order. Every answer comes with an explanation.
 
 ## Scoring
 
