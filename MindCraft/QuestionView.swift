@@ -307,7 +307,7 @@ struct ChipsLayout: Layout {
             }
             x += size.width + spacing
             maxRowH = max(maxRowH, size.height)
-            maxW = max(maxW, x)
+            maxW = max(maxW, x - spacing)
         }
         return CGSize(width: maxW, height: y + maxRowH)
     }
