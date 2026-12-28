@@ -151,6 +151,7 @@ struct LessonScreen: View {
             }
         }
         .onAppear {
+            game.hearts = 5   // every lesson starts full, as the out-of-hearts screen says
             hearts = game.hearts
         }
     }
