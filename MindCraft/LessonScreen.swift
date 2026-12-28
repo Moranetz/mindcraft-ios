@@ -124,6 +124,12 @@ struct LessonScreen: View {
                                     .foregroundStyle(wasCorrect ? MCTheme.success : MCTheme.danger)
                                 Spacer()
                             }
+                            if !wasCorrect, let line = questions[idx].orderLine {
+                                Text(line)
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundStyle(MCTheme.text)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
                             Text(questions[idx].explanation)
                                 .font(.system(size: 13))
                                 .foregroundStyle(MCTheme.text)
@@ -155,7 +161,8 @@ struct LessonScreen: View {
         wasCorrect = isCorrect
         // The result opens below the answers, where VoiceOver wouldn't notice it.
         UIAccessibility.post(notification: .announcement,
-                             argument: "\(isCorrect ? "Correct" : "Not quite"). \(questions[idx].explanation)")
+                             argument: [isCorrect ? "Correct." : "Not quite.", isCorrect ? nil : questions[idx].orderLine,
+                                        questions[idx].explanation].compactMap { $0 }.joined(separator: " "))
         if isCorrect {
             combo += 1
             maxCombo = max(maxCombo, combo)

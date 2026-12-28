@@ -20,6 +20,12 @@ enum Question: Identifiable, Hashable {
         }
     }
 
+    /// The right order, written out for someone who got it wrong.
+    var orderLine: String? {
+        if case .wordbank(_, _, _, let answer, _) = self { return "The order I'd use: " + answer.joined(separator: " ") }
+        return nil
+    }
+
     var explanation: String {
         switch self {
         case .multi(_, _, _, _, let e): return e
