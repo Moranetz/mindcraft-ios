@@ -1,5 +1,7 @@
 # MindCraft for iPhone
 
+<img src="docs/also-yes.jpg" width="440" alt="A yellow box with two big buttons. The green one is labelled YES. The red one is labelled ALSO YES.">
+
 This iPhone app teaches seven persuasion techniques, eight questions each, with hearts and points like a language app. In one question you spot the line that takes the sale for granted. In the next you finish one yourself. Both use the same knowledge, and the app can't know which you came for.
 
 One lesson turned against its own subject. Sales trainers teach "embedded commands", an order tucked inside a softer sentence, such as "you might want to message me now about this". I found no controlled test showing they work. So the lesson still teaches you to spot one, then says so, and its best advice is to pull out the request and answer that.
