@@ -28,6 +28,29 @@ final class ScoringTests: XCTestCase {
         XCTAssertEqual(g.gems, gems0 + 5, "perfect lesson awards 5 gems")
     }
 
+    func testFifthLessonFinishesTheSkillAndOpensTheNext() {
+        let g = GameState()
+        for i in g.skills.indices { g.skills[i].progress = 0; g.skills[i].status = i == 0 ? .current : .locked }
+        for n in 1...5 {
+            XCTAssertEqual(g.skills[1].status, .locked, "before lesson \(n)")
+            g.completeLesson(skillId: g.skills[0].id, earnedXP: 0, wasPerfect: false)
+            XCTAssertEqual(g.skills[0].lessonsDone, n)
+        }
+        XCTAssertEqual(g.skills[0].status, .done)
+        XCTAssertEqual(g.currentSkill?.id, g.skills[1].id)
+    }
+
+    func testLaterLessonsKeepTheSameEightQuestions() {
+        var skill = QuestionsData.skills[0]
+        XCTAssertEqual(skill.questionsForNextLesson().map(\.prompt), skill.questions.map(\.prompt), "the first lesson keeps the written order")
+        skill.progress = 0.2
+        for _ in 0..<20 {
+            let next = skill.questionsForNextLesson()
+            XCTAssertEqual(next.map(\.prompt).sorted(), skill.questions.map(\.prompt).sorted())
+            XCTAssertEqual(next.map(\.rightAnswer).sorted(), skill.questions.map(\.rightAnswer).sorted())
+        }
+    }
+
     /// Six puzzles used to repeat the question as their explanation.
     func testEveryQuestionExplainsItself() {
         for q in QuestionsData.skills.flatMap(\.questions) {

@@ -3,298 +3,144 @@ import SwiftUI
 struct QuestionView: View {
     let question: Question
     let answered: Bool
-    let wasCorrect: Bool
     let onAnswer: (Bool) -> Void
-
-    var body: some View {
-        switch question {
-        case .multi(let prompt, let sentence, let options, let correctIndex, _):
-            QMulti(prompt: prompt, sentence: sentence, options: options, correctIndex: correctIndex,
-                   answered: answered, wasCorrect: wasCorrect, onAnswer: onAnswer)
-        case .fill(let prompt, let before, let after, let options, let correctIndex, _):
-            QFill(prompt: prompt, before: before, after: after, options: options, correctIndex: correctIndex,
-                  answered: answered, wasCorrect: wasCorrect, onAnswer: onAnswer)
-        case .wordbank(let prompt, let sentence, let bank, let answer, _):
-            QWordBank(prompt: prompt, sentence: sentence, bank: bank, answer: answer,
-                      answered: answered, wasCorrect: wasCorrect, onAnswer: onAnswer)
-        }
-    }
-}
-
-// MARK: - Multiple choice
-
-struct QMulti: View {
-    let prompt: String
-    let sentence: String
-    let options: [String]
-    let correctIndex: Int
-    let answered: Bool
-    let wasCorrect: Bool
-    let onAnswer: (Bool) -> Void
-
-    @State private var selectedIndex: Int? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(prompt)
-                .font(.system(size: 18, weight: .heavy))
-                .foregroundStyle(MCTheme.text)
+            Text(question.prompt)
+                .font(MCTheme.slab(22))
+                .foregroundStyle(MCTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(sentence)
-                .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(MCTheme.text)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                // A quote bar, so the line being asked about doesn't look like one of the answers.
-                .overlay(alignment: .leading) { Capsule().fill(MCTheme.primary).frame(width: 4) }
-            ForEach(Array(options.enumerated()), id: \.offset) { i, opt in
-                Button {
-                    if !answered {
-                        selectedIndex = i
-                        onAnswer(i == correctIndex)
-                    }
-                } label: {
-                    HStack {
-                        Text(opt)
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(MCTheme.text)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer()
-                        if answered && i == correctIndex {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(MCTheme.success)
-                        } else if answered && selectedIndex == i && i != correctIndex {
-                            Image(systemName: "xmark.circle.fill").foregroundStyle(MCTheme.danger)
-                        }
-                    }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14)
-                            .fill(rowFill(for: i))
-                            .overlay(RoundedRectangle(cornerRadius: 14).stroke(rowStroke(for: i), lineWidth: 2))
-                    )
-                }
-                .buttonStyle(.plain)
-                .disabled(answered)
-                .accessibilityLabel(opt)
-                .accessibilityValue(!answered ? "" : i == correctIndex ? "Right answer" : selectedIndex == i ? "Your answer, not right" : "")
+                .accessibilityAddTraits(.isHeader)
+            switch question {
+            case let .multi(_, sentence, options, correct, _):
+                line(Text(sentence))
+                Answers(options: options, correct: correct, answered: answered, onAnswer: onAnswer)
+            case let .fill(_, before, after, options, correct, _):
+                line(Text(before) + Text(" ______ ").bold().foregroundColor(MCTheme.frame) + Text(after))
+                    .accessibilityLabel("\(before), blank, \(after)")
+                Answers(options: options, correct: correct, answered: answered, onAnswer: onAnswer)
+            case let .wordbank(_, sentence, bank, answer, _):
+                line(Text(sentence))
+                WordOrder(bank: bank, answer: answer, answered: answered, onAnswer: onAnswer)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func rowFill(for i: Int) -> Color {
-        if !answered { return MCTheme.bgCard }
-        if i == correctIndex { return MCTheme.success.opacity(0.18) }
-        if selectedIndex == i { return MCTheme.danger.opacity(0.18) }
-        return MCTheme.bgCard
-    }
-
-    private func rowStroke(for i: Int) -> Color {
-        if !answered {
-            return selectedIndex == i ? MCTheme.accent : MCTheme.border
-        }
-        if i == correctIndex { return MCTheme.success }
-        if selectedIndex == i { return MCTheme.danger }
-        return MCTheme.border
-    }
-}
-
-// MARK: - Fill in blank
-
-struct QFill: View {
-    let prompt: String
-    let before: String
-    let after: String
-    let options: [String]
-    let correctIndex: Int
-    let answered: Bool
-    let wasCorrect: Bool
-    let onAnswer: (Bool) -> Void
-
-    @State private var selectedIndex: Int? = nil
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(prompt)
-                .font(.system(size: 18, weight: .heavy))
-                .foregroundStyle(MCTheme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            // Sentence with blank
-            (Text(before).foregroundStyle(MCTheme.text)
-             + Text("  ___  ").foregroundStyle(MCTheme.primary).fontWeight(.heavy)
-             + Text(after).foregroundStyle(MCTheme.text))
-            .font(.system(size: 15))
-            .accessibilityLabel("\(before), blank, \(after)")
+    private func line(_ text: Text) -> some View {
+        text.font(.body.weight(.medium))
+            .foregroundStyle(MCTheme.ink)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(MCTheme.bgCard)
-                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(MCTheme.border, lineWidth: 2))
-            )
-            ForEach(Array(options.enumerated()), id: \.offset) { i, opt in
+    }
+}
+
+// MARK: - Pick one
+
+struct Answers: View {
+    let options: [String]
+    let correct: Int
+    let answered: Bool
+    let onAnswer: (Bool) -> Void
+    @State private var picked: Int? = nil
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(Array(options.enumerated()), id: \.offset) { i, option in
+                let right = answered && i == correct
+                let wrong = answered && i == picked && i != correct
                 Button {
-                    if !answered {
-                        selectedIndex = i
-                        onAnswer(i == correctIndex)
-                    }
-                } label: {
-                    HStack {
-                        Text(opt)
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(MCTheme.text)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer()
-                        if answered && i == correctIndex {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(MCTheme.success)
-                        } else if answered && selectedIndex == i && i != correctIndex {
-                            Image(systemName: "xmark.circle.fill").foregroundStyle(MCTheme.danger)
-                        }
-                    }
-                    .padding(14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14)
-                            .fill(answered && i == correctIndex ? MCTheme.success.opacity(0.18) :
-                                  (answered && selectedIndex == i ? MCTheme.danger.opacity(0.18) : MCTheme.bgCard))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14).stroke(
-                                    answered && i == correctIndex ? MCTheme.success :
-                                    (answered && selectedIndex == i ? MCTheme.danger :
-                                    (!answered && selectedIndex == i ? MCTheme.accent : MCTheme.border)),
-                                    lineWidth: 2
-                                )
-                            )
-                    )
-                }
-                .buttonStyle(.plain)
-                .disabled(answered)
-                .accessibilityLabel(opt)
-                .accessibilityValue(!answered ? "" : i == correctIndex ? "Right answer" : selectedIndex == i ? "Your answer, not right" : "")
+                    guard !answered else { return }
+                    picked = i
+                    onAnswer(i == correct)
+                } label: { Text(option) }
+                .buttonStyle(AnswerStyle(color: right ? MCTheme.green : wrong ? MCTheme.red : answered ? MCTheme.unlit : MCTheme.blue,
+                                         symbol: right ? "checkmark" : wrong ? "xmark" : nil,
+                                         down: answered && i == picked))
+                .allowsHitTesting(!answered)
+                .accessibilityValue(!answered ? "" : right ? "Right answer" : wrong ? "Your answer, not right" : "")
             }
         }
     }
 }
 
-// MARK: - Word bank (arrange words)
+private struct AnswerStyle: ButtonStyle {
+    let color: Color
+    let symbol: String?
+    let down: Bool
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 10) {
+            Dome(color: color, size: 56, symbol: symbol, down: down || configuration.isPressed)
+            Plate {
+                configuration.label
+                    .font(.body.weight(.semibold))
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 9)
+                    .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            }
+        }
+        .contentShape(Rectangle())
+        .animation(.spring(response: 0.22, dampingFraction: 0.55), value: configuration.isPressed)
+    }
+}
 
-struct QWordBank: View {
-    let prompt: String
-    let sentence: String
+// MARK: - Put the words in order
+
+struct WordOrder: View {
     let bank: [String]
     let answer: [String]
     let answered: Bool
-    let wasCorrect: Bool
     let onAnswer: (Bool) -> Void
 
-    @State private var arranged: [String] = []
-    @State private var remaining: [String] = []
-    @State private var didSubmit: Bool = false
+    @State private var placed: [Int] = []
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(prompt)
-                .font(.system(size: 18, weight: .heavy))
-                .foregroundStyle(MCTheme.text)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(sentence)
-                .font(.system(size: 13))
-                .foregroundStyle(MCTheme.textSec)
-            // Arranged tray
-            ArrangedTray(words: arranged) { idx in
-                if !answered {
-                    let w = arranged.remove(at: idx)
-                    remaining.append(w)
+        VStack(alignment: .leading, spacing: 14) {
+            Plate {
+                ChipsLayout(spacing: 8) {
+                    ForEach(placed, id: \.self) { i in
+                        chip(bank[i], fill: MCTheme.blue, ink: .white) { placed.removeAll { $0 == i } }
+                            .accessibilityHint("Takes this word back out")
+                    }
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
+                .overlay {
+                    if placed.isEmpty {
+                        Text("Tap \(answer.count) words in order").font(.subheadline).foregroundStyle(MCTheme.ink.opacity(0.75))
+                    }
                 }
             }
-            .padding(14)
-            .frame(minHeight: 60)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(MCTheme.bgCard)
-                    .overlay(RoundedRectangle(cornerRadius: 14).stroke(MCTheme.border, lineWidth: 2))
-            )
-            // Word bank
-            WordBank(words: remaining) { word in
-                if !answered, let i = remaining.firstIndex(of: word) {
-                    remaining.remove(at: i)
-                    arranged.append(word)
+            ChipsLayout(spacing: 8) {
+                ForEach(bank.indices.filter { !placed.contains($0) }, id: \.self) { i in
+                    chip(bank[i], fill: MCTheme.plate, ink: MCTheme.ink) { placed.append(i) }
                 }
             }
-            Button("Check") {
-                guard !answered, !didSubmit else { return }
-                didSubmit = true
-                onAnswer(arranged == answer)
-            }
-            .buttonStyle(MCPrimaryButtonStyle())
-            // Gate on the authored answer length, not the bank length: several
-            // questions include distractor words in the bank that are NOT part
-            // of the answer. Gating on bank.count made those questions impossible
-            // to ever submit correctly (forced placing the distractor).
-            .disabled(answered || arranged.count != answer.count)
-        }
-        .onAppear {
-            if remaining.isEmpty && arranged.isEmpty {
-                remaining = bank
+            if !answered {
+                Button("Check") { onAnswer(placed.map { bank[$0] } == answer) }
+                    .buttonStyle(WideButtonStyle())
+                    // Some banks hold an extra word, so this counts the answer and not the bank.
+                    .disabled(placed.count != answer.count)
             }
         }
     }
-}
 
-struct ArrangedTray: View {
-    let words: [String]
-    let onTap: (Int) -> Void
-    var body: some View {
-        ChipsLayout(spacing: 6) {
-            ForEach(Array(words.enumerated()), id: \.offset) { i, w in
-                Button {
-                    onTap(i)
-                } label: {
-                    Text(w)
-                        .font(.system(size: 14, weight: .heavy))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8)
-                                .fill(MCTheme.accent)
-                        )
-                }
-                .buttonStyle(.plain)
-                .accessibilityHint("Takes this word back out")
-            }
+    private func chip(_ word: String, fill: Color, ink: Color, action: @escaping () -> Void) -> some View {
+        Button {
+            guard !answered else { return }
+            withAnimation(.spring(response: 0.25, dampingFraction: 0.75)) { action() }
+        } label: {
+            Text(word)
+                .font(.body.weight(.bold))
+                .foregroundStyle(ink)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(RoundedRectangle(cornerRadius: 10).fill(fill))
+                .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(MCTheme.frame, lineWidth: 2))
         }
-    }
-}
-
-struct WordBank: View {
-    let words: [String]
-    let onTap: (String) -> Void
-    var body: some View {
-        ChipsLayout(spacing: 6) {
-            ForEach(Array(words.enumerated()), id: \.offset) { _, w in
-                Button {
-                    onTap(w)
-                } label: {
-                    Text(w)
-                        .font(.system(size: 14, weight: .heavy))
-                        .foregroundStyle(MCTheme.text)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8)
-                                .fill(MCTheme.bgLight)
-                                .overlay(RoundedRectangle(cornerRadius: 8).stroke(MCTheme.border, lineWidth: 1))
-                        )
-                }
-                .buttonStyle(.plain)
-            }
-        }
+        .buttonStyle(.plain)
     }
 }
 

@@ -1,62 +1,64 @@
 import SwiftUI
 
+/// Every question with its answer, one skill at a time, once you've done a lesson in it.
 struct ReferenceTab: View {
     @EnvironmentObject var game: GameState
+    @State private var open: Int? = nil
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                Text("TECHNIQUE LIBRARY")
-                    .font(.system(size: 11, weight: .heavy))
-                    .kerning(1.8)
-                    .foregroundStyle(MCTheme.textMuted)
-                    .padding(.horizontal, 14)
+            VStack(spacing: 12) {
+                Text("Answers")
+                    .font(MCTheme.slab(38, .largeTitle))
+                    .foregroundStyle(.white)
+                    .accessibilityAddTraits(.isHeader)
                 ForEach(game.skills) { skill in
-                    MCCard {
-                        HStack(spacing: 14) {
-                            ZStack {
-                                Circle()
-                                    .fill(LinearGradient(
-                                        colors: [skill.color, skill.colorDark],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    ))
-                                    .frame(width: 52, height: 52)
-                                    .opacity(skill.status == .locked ? 0.4 : 1.0)
-                                Image(systemName: skill.sfSymbol)
-                                    .font(.system(size: 22, weight: .heavy))
-                                    .foregroundStyle(.white)
+                    let ready = skill.lessonsDone > 0
+                    Plate(fill: ready ? MCTheme.plate : Color(hex: "D9D3F2")) {
+                        VStack(alignment: .leading, spacing: 14) {
+                            Button {
+                                withAnimation(.easeOut(duration: 0.2)) { open = open == skill.id ? nil : skill.id }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Dome(color: ready ? skill.color : MCTheme.unlit, size: 48, symbol: skill.sfSymbol, down: !ready)
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(skill.name).font(MCTheme.slab(18, .headline))
+                                        if !ready { Text("Opens after your first lesson in it").font(.subheadline) }
+                                    }
+                                    .multilineTextAlignment(.leading)
+                                    Spacer(minLength: 0)
+                                    if ready { Image(systemName: open == skill.id ? "chevron.up" : "chevron.down").font(.headline) }
+                                }
+                                .contentShape(Rectangle())
                             }
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(skill.name)
-                                    .font(.system(size: 16, weight: .heavy))
-                                    .foregroundStyle(MCTheme.text)
-                                Text(skill.descLine)
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(MCTheme.textSec)
-                                Text("\(skill.questions.count) questions")
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundStyle(MCTheme.textMuted)
-                            }
-                            Spacer()
-                            if skill.status == .done {
-                                Image(systemName: "crown.fill")
-                                    .foregroundStyle(MCTheme.primary)
-                            } else if skill.status == .locked {
-                                Image(systemName: "lock.fill")
-                                    .foregroundStyle(MCTheme.textMuted)
-                            } else {
-                                Text("\(Int((skill.progress * 100).rounded()))%")
-                                    .font(.system(size: 13, weight: .heavy))
-                                    .foregroundStyle(skill.color)
+                            .buttonStyle(PressStyle())
+                            .disabled(!ready)
+                            if open == skill.id {
+                                ForEach(skill.questions) { q in
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(q.prompt).font(.subheadline.weight(.semibold))
+                                        Text(q.rightAnswer).font(.headline).foregroundStyle(Color(hex: "0B6B20"))
+                                        Text(q.explanation).font(.subheadline)
+                                    }
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityElement(children: .combine)
+                                }
                             }
                         }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .padding(.horizontal, 14)
                 }
-                Color.clear.frame(height: 24)
             }
-            .padding(.top, 10)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
         }
+        .background(FieldBackground())
+        #if DEBUG
+        .onAppear { if ProcessInfo.processInfo.arguments.contains("-openAnswers") { open = 1 } }
+        #endif
     }
 }

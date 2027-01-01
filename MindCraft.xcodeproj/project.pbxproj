@@ -10,13 +10,13 @@
 		0D8FBAC9496E859E8F68A1DF /* ReferenceTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF445FC909AAAF307B9DE97C /* ReferenceTab.swift */; };
 		20326CDDF67B14277D618DC9 /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA80A3A17B05757A295837AB /* ScoringTests.swift */; };
 		230B5E2E9E19659653449470 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C4412E11B6333481A7D21C1A /* Assets.xcassets */; };
-		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */; };
 		278B3F76B3DF8E0CD2A12073 /* HomeTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 574F1EF9B2B89FCE70B70684 /* HomeTab.swift */; };
 		3B6064F31D8FDDE51AE33852 /* ProfileTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE8E8C537EE6D4E4633F926 /* ProfileTab.swift */; };
 		69357C1A6E3CDF768793352D /* LessonScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F434167C03D3A47D664AB9B /* LessonScreen.swift */; };
 		6A24B4FBB854A6AB33FAE91A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED305CEADB28A17BA3E9C7F /* Theme.swift */; };
 		6C2B373A2303FF4FD838C29B /* LessonComplete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6437B763EC2BBD0880BD5240 /* LessonComplete.swift */; };
 		76C50593B55380F40C701520 /* QuestionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD9889B72452391FEB731FC /* QuestionView.swift */; };
+		8804B166A609F906A604D9EB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D09CB87D577FCF84D0CDE9A5 /* PrivacyInfo.xcprivacy */; };
 		8E813C0BE7A37B71704C1CAD /* QuestionsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3292D620F366B23A48BB772 /* QuestionsData.swift */; };
 		B8063BD05805B9C931D76B13 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 963B5F30396C61096C526B71 /* Models.swift */; };
 		C3C2345869941C65DD14D052 /* MindCraftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F93AD54BF2CCB58734D8199 /* MindCraftApp.swift */; };
@@ -46,7 +46,7 @@
 		AA80A3A17B05757A295837AB /* ScoringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringTests.swift; sourceTree = "<group>"; };
 		AED305CEADB28A17BA3E9C7F /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		C4412E11B6333481A7D21C1A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D09CB87D577FCF84D0CDE9A5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DC1D4DC49E11DD57C0258240 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EF445FC909AAAF307B9DE97C /* ReferenceTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferenceTab.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -56,13 +56,13 @@
 			isa = PBXGroup;
 			children = (
 				C4412E11B6333481A7D21C1A /* Assets.xcassets */,
-				A1B2C3D4E5F60718293A4B5D /* PrivacyInfo.xcprivacy */,
 				574F1EF9B2B89FCE70B70684 /* HomeTab.swift */,
 				DC1D4DC49E11DD57C0258240 /* Info.plist */,
 				6437B763EC2BBD0880BD5240 /* LessonComplete.swift */,
 				8F434167C03D3A47D664AB9B /* LessonScreen.swift */,
 				5F93AD54BF2CCB58734D8199 /* MindCraftApp.swift */,
 				963B5F30396C61096C526B71 /* Models.swift */,
+				D09CB87D577FCF84D0CDE9A5 /* PrivacyInfo.xcprivacy */,
 				3EE8E8C537EE6D4E4633F926 /* ProfileTab.swift */,
 				A3292D620F366B23A48BB772 /* QuestionsData.swift */,
 				2DD9889B72452391FEB731FC /* QuestionView.swift */,
@@ -182,7 +182,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				230B5E2E9E19659653449470 /* Assets.xcassets in Resources */,
-				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */,
+				8804B166A609F906A604D9EB /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

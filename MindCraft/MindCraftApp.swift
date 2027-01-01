@@ -14,7 +14,8 @@ struct MindCraftApp: App {
 
     @StateObject private var game: GameState = {
         let g = GameState()
-        // Launch-arg phase navigation for screenshot automation
+        #if DEBUG
+        // Launch settings for taking screenshots
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-completedSome") {
             // Simulate progress: skill 1 done, skill 2 current, gems and XP populated
@@ -28,6 +29,7 @@ struct MindCraftApp: App {
             g.lessonsCompleted = 6
             g.gems = 45
         }
+        #endif
         return g
     }()
 
@@ -35,62 +37,39 @@ struct MindCraftApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(game)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
         }
     }
 }
 
 struct RootView: View {
-    @EnvironmentObject var game: GameState
     @State private var tab: AppTab = {
+        #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-tabReference") { return .reference }
         if args.contains("-tabProfile") { return .profile }
+        #endif
         return .home
     }()
 
     enum AppTab: Hashable { case home, reference, profile }
 
     var body: some View {
-        ZStack {
-            MCTheme.bg.ignoresSafeArea()
-            VStack(spacing: 0) {
-                TopBar()
-                TabView(selection: $tab) {
-                    HomeTab()
-                        .tag(AppTab.home)
-                        .tabItem { Label("Learn", systemImage: "graduationcap.fill") }
-                    ReferenceTab()
-                        .tag(AppTab.reference)
-                        .tabItem { Label("Reference", systemImage: "book.closed.fill") }
-                    ProfileTab()
-                        .tag(AppTab.profile)
-                        .tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
-                }
-                .tint(MCTheme.primary)
+        TabView(selection: $tab) {
+            Group {
+                HomeTab()
+                    .tag(AppTab.home)
+                    .tabItem { Label("Lessons", systemImage: "circle.circle.fill") }
+                ReferenceTab()
+                    .tag(AppTab.reference)
+                    .tabItem { Label("Answers", systemImage: "text.book.closed.fill") }
+                ProfileTab()
+                    .tag(AppTab.profile)
+                    .tabItem { Label("Score", systemImage: "star.fill") }
             }
+            .toolbarBackground(MCTheme.plate, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
         }
-    }
-}
-
-struct TopBar: View {
-    @EnvironmentObject var game: GameState
-    var body: some View {
-        HStack(spacing: 6) {
-            Text("MINDCRAFT")
-                .font(.system(size: 15, weight: .heavy))
-                .kerning(1.6)
-                .foregroundStyle(MCTheme.text)
-                .lineLimit(1)
-                .fixedSize()
-            Spacer(minLength: 8)
-            MCStatPill(icon: "bolt.fill", value: "\(game.xp)", color: MCTheme.primary)
-            MCStatPill(icon: "heart.fill", value: "\(game.hearts)", color: MCTheme.danger)
-            MCStatPill(icon: "diamond.fill", value: "\(game.gems)", color: MCTheme.accent)
-        }
-        .padding(.horizontal, 12)
-        .padding(.top, 8)
-        .padding(.bottom, 10)
-        .background(MCTheme.bg)
+        .tint(MCTheme.field)
     }
 }

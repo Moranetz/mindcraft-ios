@@ -20,6 +20,14 @@ enum Question: Identifiable, Hashable {
         }
     }
 
+    var rightAnswer: String {
+        switch self {
+        case let .multi(_, _, options, correct, _): return options[correct]
+        case let .fill(_, _, _, options, correct, _): return options[correct]
+        case let .wordbank(_, _, _, answer, _): return answer.joined(separator: " ")
+        }
+    }
+
     /// The right order, written out for someone who got it wrong.
     var orderLine: String? {
         if case .wordbank(_, _, _, let answer, _) = self { return "The order I'd use: " + answer.joined(separator: " ") }
@@ -48,6 +56,8 @@ struct Skill: Identifiable, Hashable {
     var status: Status = .locked
     /// 0.0 to 1.0; lesson completion adds 0.2 each, capped at 1.0
     var progress: Double = 0
+
+    var lessonsDone: Int { Int((progress * 5).rounded()) }
 
     var color: Color { Color(hex: colorHex) }
     var colorDark: Color { Color(hex: colorDarkHex) }
@@ -199,5 +209,11 @@ extension Skill {
         var copy = self
         copy.questions = questions.map { $0.withShuffledOptions() }
         return copy
+    }
+
+    /// The first lesson runs in the written order. After that the same eight come back mixed.
+    func questionsForNextLesson() -> [Question] {
+        let mixed = questions.map { $0.withShuffledOptions() }
+        return lessonsDone == 0 ? mixed : mixed.shuffled()
     }
 }
